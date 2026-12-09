@@ -1,0 +1,253 @@
+// Defaults
+body {
+	padding: 0;
+	margin: 0;
+	font-family: roboto, helvetica, arial;
+}
+button, a {
+	font-size: unset;
+	color: unset;
+	text-decoration: unset;
+}
+*, *:before, *:after {
+	box-sizing: border-box;
+}
+
+// Common
+$colors: (
+	dark: #181818,
+	light: #CDCECB,
+	primary: #00CFB4,
+	secondary: #00927F,
+	yellow: #FACC15,
+	accent: #00E7C8,
+	black: #000000,
+	white: #fafafa,
+);
+$size: (
+	captions: clamp(0.75rem, 0.608rem + 0.297vw, 0.875rem),
+	body: clamp(0.875rem, 0.733rem + 0.297vw, 1rem),
+	h6: clamp(1rem, 0.858rem + 0.297vw, 1.125rem),
+	h5: clamp(1.125rem, 0.698rem + 0.892vw, 1.5rem),
+	h4: clamp(1.5rem, 0.93rem + 1.189vw, 2rem),
+	h3: clamp(2rem, 0.86rem + 2.377vw, 3rem),
+	h2: clamp(3rem, 2.43rem + 1.189vw, 3.5rem),
+	h1: clamp(3.5rem, 2.93rem + 1.189vw, 4rem),
+);
+$weights: (
+	thin: 100,
+	light: 200,
+	regular: 400,
+	medium: 500,
+	bold: 700,
+	heavy: 900,
+);
+$spacing: (
+	none: 0px,
+	auto: auto,
+	1: 4px,
+	2: 8px,
+	3: 16px,
+	4: 24px,
+	5: 32px,
+);
+$columns: (
+	1: 8.33%,
+	2: 16.66%,
+	3: 25%,
+	4: 33.33%,
+	5: 41.66%,
+	6: 50%,
+	7: 58.33%,
+	8: 66.66%,
+	9: 76%,
+	10: 83.33%,
+	11: 91.66%,
+	12: 100%,
+);
+$justify: (
+	start: flex-start,
+	end: flex-end,
+	center: center,
+	between: space-between,
+	around: space-around,
+);
+$align: (
+	start: flex-start,
+	end: flex-end,
+	center: center,
+	baseline: baseline,
+	stretch: stretch,
+);
+
+@each $name, $glyph in $colors {
+	.bg-#{$name} { background: $glyph; }
+	.text-#{"" + $name} { color: $glyph; }
+}
+@each $name, $glyph in $size {
+	.text-#{$name} {
+		font-size: $glyph;
+		line-height: 100%;
+		white-space: wrap;
+		letter-spacing: 0.5px;
+	}
+}
+@each $name, $glyph in $weights {
+	.font-#{$name} {
+		font-weight: $glyph;
+	}
+}
+@each $name, $glyph in $spacing {
+	.padding-#{$name} { padding: $glyph; }
+	.padding-left-#{$name} { padding-left: $glyph; }
+ 	.padding-right-#{$name} { padding-right: $glyph; }
+	.padding-top-#{$name} { padding-top: $glyph; }
+	.padding-bottom-#{$name} { padding-bottom: $glyph; }
+	.margin-#{$name} { margin: $glyph; }
+	.margin-left-#{$name} { margin-left: $glyph; }
+ 	.margin-right-#{$name} { margin-right: $glyph; }
+	.margin-top-#{$name} { margin-top: $glyph; }
+	.margin-bottom-#{$name} { margin-bottom: $glyph; }
+	.border-radius-#{$name} { border-radius: $glyph; }
+	.gap-#{$name}:not(.row):not(.column) {
+		gap: $glyph;
+	}
+	.row.gap-#{$name},
+	.column.gap-#{$name} {
+		margin-left: -$glyph;
+		margin-top: -$glyph;
+		> * {
+			padding-left: $glyph;
+			padding-top: $glyph;
+		}
+	}
+}
+@each $name, $glyph in $columns {
+	.col-#{$name} { flex: 0 0 $glyph; }
+}
+@media (max-width: 767px) {
+	@each $name, $glyph in $spacing {
+		.padding-sm-#{$name} { padding: $glyph; }
+		.padding-left-sm-#{$name} { padding-left: $glyph; }
+	 	.padding-right-sm-#{$name} { padding-right: $glyph; }
+		.padding-top-sm-#{$name} { padding-top: $glyph; }
+		.padding-bottom-sm-#{$name} { padding-bottom: $glyph; }
+		.margin-sm-#{$name} { margin: $glyph; }
+		.margin-left-sm-#{$name} { margin-left: $glyph; }
+	 	.margin-right-sm-#{$name} { margin-right: $glyph; }
+		.margin-top-sm-#{$name} { margin-top: $glyph; }
+		.margin-bottom-sm-#{$name} { margin-bottom: $glyph; }
+		.border-radius-sm-#{$name} { border-radius: $glyph; }
+	}
+	@each $name, $glyph in $columns {
+		.col-sm-#{$name} { flex: 0 0 $glyph; }
+	}
+	.d-none-sm {
+		display: none;
+	}
+}
+@media (min-width: 768px) and (max-width: 980px) {
+	@each $name, $glyph in $spacing {
+		.padding-md-#{$name} { padding: $glyph; }
+		.padding-left-md-#{$name} { padding-left: $glyph; }
+	 	.padding-right-md-#{$name} { padding-right: $glyph; }
+		.padding-top-md-#{$name} { padding-top: $glyph; }
+		.padding-bottom-md-#{$name} { padding-bottom: $glyph; }
+		.margin-md-#{$name} { margin: $glyph; }
+		.margin-left-md-#{$name} { margin-left: $glyph; }
+	 	.margin-right-md-#{$name} { margin-right: $glyph; }
+		.margin-top-md-#{$name} { margin-top: $glyph; }
+		.margin-bottom-md-#{$name} { margin-bottom: $glyph; }
+		.border-radius-md-#{$name} { border-radius: $glyph; }
+	}
+	@each $name, $glyph in $columns {
+		.col-md-#{$name} { flex: 0 0 $glyph; }
+	}
+	.d-none-md {
+		display: none;
+	}
+}
+@media (min-width: 981px) {
+	@each $name, $glyph in $spacing {
+		.padding-lg-#{$name} { padding: $glyph; }
+		.padding-left-lg-#{$name} { padding-left: $glyph; }
+	 	.padding-right-lg-#{$name} { padding-right: $glyph; }
+		.padding-top-lg-#{$name} { padding-top: $glyph; }
+		.padding-bottom-lg-#{$name} { padding-bottom: $glyph; }
+		.margin-lg-#{$name} { margin: $glyph; }
+		.margin-left-lg-#{$name} { margin-left: $glyph; }
+	 	.margin-right-lg-#{$name} { margin-right: $glyph; }
+		.margin-top-lg-#{$name} { margin-top: $glyph; }
+		.margin-bottom-lg-#{$name} { margin-bottom: $glyph; }
+		.border-radius-lg-#{$name} { border-radius: $glyph; }
+	}
+	@each $name, $glyph in $columns {
+		.col-lg-#{$name} { flex: 0 0 $glyph; }
+	}
+	.d-none-lg {
+		display: none;
+	}
+}
+@each $name, $glyph in $justify {
+	.justify-#{$name} {
+		justify-content: $glyph;
+	}
+	.self-justify-#{$name} {
+		justify-self: $glyph;
+	}
+}
+@each $name, $glyph in $align {
+	.align-#{$name} {
+		align-items: $glyph;
+	}
+	.self-align-#{$name} {
+		align-self: $glyph;
+	}
+}
+
+.d-none {
+	display: none;
+}
+.d-flex, .row {
+	display: flex;
+	flex-wrap: wrap;
+}
+.column {
+	display: flex;
+	flex-direction: column;
+}
+.full-width, .fit {
+	width: 100%;
+}
+.full-height, .fit {
+	height: 100%;
+}
+.overflow-hidden {
+	overflow: hidden;
+}
+.no-wrap {
+	flex-wrap: nowrap;
+	white-space: nowrap;
+}
+.text-wrap {
+	white-space: wrap;
+}
+.cursor-pointer {
+	cursor: pointer;
+}
+
+.divider-1 {
+	width: 100%;
+	height: 1px;
+	background: grey;
+}
+.divider-2 {
+	width: 100%;
+	height: 2px;
+	background: grey;
+}
+.divider-4 {
+	width: 100%;
+	height: 4px;
+	background: grey;
+}
